@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/README.md
+!/ageui.py
+!/model.py
+!/browser.cjs
+!/report.py
+!/test_ageui.py
+!/fixtures/
+!/fixtures/high.html
+!/fixtures/fixed.html
+!/fixtures/accessibility_patch.css

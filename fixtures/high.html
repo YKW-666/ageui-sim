@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>邻里服务站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#17334a;font:16px "Microsoft YaHei"}
+header{background:#154956;color:white;padding:18px 6%;letter-spacing:2px}
+main{width:84%;margin:30px auto}h1{font-size:26px;margin:0 0 8px}p{margin:0 0 22px;color:#475f6a}
+section{background:white;border:1px solid #dde6eb;border-radius:12px;padding:18px 25px}
+div{display:flex;align-items:center;gap:2px;min-height:78px}div+div{border-top:1px solid #e5ebef}
+strong{width:140px}button,a,input{display:inline-grid;place-items:center;background:#f7f9fa;border:1px solid #e0e6e9;border-radius:5px;
+color:#a1acb5;font:13px "Microsoft YaHei";text-decoration:none;padding:0;width:36px;height:22px;text-align:center}
+input{width:130px}footer{margin-top:20px;font-size:14px;color:#475f6a}
+</style>
+<body><header>邻里服务站　 /　社区活动</header><main><h1>预约活动室</h1><p>请选择活动日期、时段与参加人数。</p>
+<section>
+<div><strong>01　日期</strong><a href="#day0" id="d0">周一</a><a href="#day1" id="d1">周二</a><a href="#day2" id="d2">周三</a><a href="#day3" id="d3">周四</a><a href="#day4" id="d4">周五</a><a href="#day5" id="d5">周六</a><a href="#day6" id="d6">周日</a></div>
+<div><strong>02　时段</strong><button id="t0">上午</button><button id="t1">午间</button><button id="t2">下午</button><button id="t3">傍晚</button><button id="t4">晚上</button></div>
+<div><strong>03　人数</strong><button id="minus" aria-label="减少人数">−</button><input id="count" aria-label="参加人数" value="2 人"><button id="plus" aria-label="增加人数">＋</button></div>
+<div><strong>04　确认</strong><button id="save">保存</button><button id="reset">重置</button><button id="book">预约</button></div>
+</section><footer>东区活动室　·　开放时间 09:00 – 20:00</footer></main></body></html>

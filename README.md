@@ -6,15 +6,13 @@ AgeUI-Sim uses NumPy and offline Edge hit testing to estimate how hand tremor, t
 
 ## Reproduce the benchmark
 
-From the repository root, use Python 3.14, Node.js 24 and Microsoft Edge. The PowerShell example assumes local Python wheels in `./wheels` and an offline npm cache containing Playwright and its dependencies. If dependencies are already installed, skip installation.
+Use Python 3.14, Node.js 24 and Microsoft Edge. Run these PowerShell commands from the repository root. Installation requires network access unless the dependencies are already available. The benchmark runs offline.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --no-index --find-links ./wheels numpy==2.3.4 pytest==9.2.0
-npm install --offline --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1
-$env:AGEUI_PLAYWRIGHT = node -p "require.resolve('playwright')"
-$env:AGEUI_EDGE = (Get-Command msedge.exe).Source
+python -m pip install numpy==2.3.4 pytest==9.2.0
+npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1
 
 python -m pytest -q
 python -O -m pytest -q
@@ -22,7 +20,7 @@ python ageui.py fixtures/high.html runs/high
 python ageui.py fixtures/fixed.html runs/fixed
 ```
 
-Set `AGEUI_PLAYWRIGHT` to the installed Node module entry and `AGEUI_EDGE` to the browser executable. If Edge is outside PATH, set the latter directly. See `python ageui.py --help` for seed, trial count, frequency, amplitude, noise, offsets and weights.
+By default, Node resolves the project’s `playwright` package and Playwright opens the installed `msedge` channel. For a custom installation, set `AGEUI_PLAYWRIGHT` to the module entry or `AGEUI_EDGE` to the browser executable. For offline installation, add `--no-index --find-links ./wheels` to pip with local wheels and `--offline` to npm with a populated cache. See `python ageui.py --help` for seed, trial count, frequency, amplitude, noise, offsets and weights.
 
 **Output protection.** Choose a new directory inside the repository for every run. Any existing destination, even an empty directory, raises `FileExistsError` before input loading or browser launch. Exclusive directory and file creation also guard against collisions during the run.
 

@@ -1,8 +1,8 @@
 const readline = require('node:readline')
-const { chromium } = require(process.env.AGEUI_PLAYWRIGHT ||
-  require.resolve('playwright', {
-    paths: [__dirname, require('node:path').join(require('node:os').homedir(), '.codex', 'playwright-runtime')]
-  }))
+const { chromium } = require(process.env.AGEUI_PLAYWRIGHT || 'playwright')
+const browserLocation = process.env.AGEUI_EDGE
+  ? { executablePath: process.env.AGEUI_EDGE }
+  : { channel: 'msedge' }
 
 function scan() {
   const rgb = s => /^rgba?\(/.test(s) ? s.match(/[\d.]+/g).map(Number) : null
@@ -51,7 +51,7 @@ async function main(){
   const read=async()=>JSON.parse((await input.next()).value)
   const html=await read()
   const browser=await chromium.launch({
-    executablePath:process.env.AGEUI_EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    ...browserLocation,
     args:['--disable-background-networking','--disable-sync','--disable-component-update',
           '--host-resolver-rules=MAP * ~NOTFOUND','--proxy-server=127.0.0.1:1']
   })
